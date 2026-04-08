@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FullTech Congo | Rapport d'Enquête Marché Moto</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        dark: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+    <!-- Preloader -->
+    <div id="loader" class="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center">
+        <div class="spinner mb-4"></div>
+        <h2 class="font-heading font-bold text-xl text-brand-700 tracking-wider uppercase">FullTech Congo</h2>
+        <p class="text-slate-500 text-sm mt-2 animate-pulse">Analyse des données en cours...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie text-brand-600 text-3xl"></i>
+                    <span class="font-heading font-bold text-2xl text-dark tracking-tight">FullTech<span class="text-brand-600">.</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#contexte" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Contexte</a>
+                    <a href="#insights" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Data Insights</a>
+                    <a href="#ranking" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Classement</a>
+                    <a href="#filtres" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Analyse Interactive</a>
+                </div>
+                       <!-- Hamburger Button (Mobile) -->
+    <div class="md:hidden flex items-center">
+        <button id="hamburgerBtn" class="relative w-10 h-10 flex flex-col justify-center items-center group">
+            <span class="block w-6 h-0.5 bg-dark mb-1 transition-all duration-300 group-[.active]:rotate-45 group-[.active]:translate-y-1.5"></span>
+            <span class="block w-6 h-0.5 bg-dark mb-1 transition-all duration-300 group-[.active]:opacity-0"></span>
+            <span class="block w-6 h-0.5 bg-dark transition-all duration-300 group-[.active]:-rotate-45 group-[.active]:-translate-y-1.5"></span>
+        </button>
+    </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-dark/95 backdrop-blur-lg z-30 flex flex-col items-center justify-center gap-8 text-white text-lg font-semibold opacity-0 pointer-events-none transition-all duration-300">
+        <a href="#contexte" class="mobile-link">Contexte</a>
+        <a href="#insights" class="mobile-link">Data Insights</a>
+        <a href="#ranking" class="mobile-link">Classement</a>
+        <a href="#filtres" class="mobile-link">Analyse Interactive</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-dark">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=2070&auto=format&fit=crop" alt="Moto Kinshasa" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-brand-900/80"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl reveal active">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-500 text-brand-400 text-sm font-semibold tracking-wider mb-6 border border-brand-500/30">
+                    RAPPORT D'ENQUÊTE 2026
+                </span>
+                <h1 class="text-4xl lg:text-6xl font-heading font-bold text-white leading-tight mb-6">
+                    Préférences Pneus Moto à <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-200">Kinshasa</span>
+                </h1>
+                <p class="text-lg text-slate-300 mb-10 leading-relaxed max-w-2xl">
+                    Une analyse terrain approfondie menée par FullTech Congo pour comprendre les comportements d'achat, l'expérience utilisateur et les défis des motards professionnels en milieu urbain.
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-6 text-sm text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-regular fa-calendar text-brand-500"></i>
+                        <span>3 - 7 Avril 2026</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-user-tie text-brand-500"></i>
+                        <span>Enquêteur: Séverin Mumputu</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-500"></i>
+                        <span>5 Zones étudiées</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counters -->
+    <section class="relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass rounded-2xl shadow-xl shadow-brand-900/5 p-8 border border-slate-100">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-slate-100">
+                <div class="text-center px-4">
+                    <div class="text-4xl font-heading font-bold text-brand-600 mb-1"><span class="counter" data-target="26">0</span></div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Motards Enquêtés</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-4xl font-heading font-bold text-brand-600 mb-1"><span class="counter" data-target="25">0</span>  ans</div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Années Exp. Max</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-4xl font-heading font-bold text-brand-600 mb-1"><span class="counter" data-target="500">0</span></div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Km/Jour Max</div>
+                </div>
+                 <div class="text-center px-4">
+                    <div class="text-4xl font-heading font-bold text-brand-600 mb-1"><span class="counter" data-target="275">0</span> -17</div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Dimension Pneu Av</div>
+                </div>
+                 <div class="text-center px-4">
+                    <div class="text-4xl font-heading font-bold text-brand-600 mb-1"><span class="counter" data-target="300">0</span> -17</div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Dimension Pneu Ar</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-4xl font-heading font-bold text-brand-600 mb-1"><span class="counter" data-target="5">0</span></div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Zones Couvertes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contexte & Zones -->
+    <section id="contexte" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl font-heading font-bold text-dark mb-4">Cartographie de l'Étude</h2>
+                <p class="text-slate-600">L'enquête a été menée dans des zones stratégiques à forte concentration de motards ("Wewa") pour garantir une représentativité optimale du marché.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Zone Cards -->
+                <div class="bg-white rounded-xl p-6 shadow-md shadow-slate-200/50 border border-slate-100 hover:-translate-y-1 transition-transform duration-300 reveal delay-100">
+                    <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-dark mb-1">Huilerie</h3>
+                    <p class="text-brand-600 font-semibold mb-3">10 enquêtés</p>
+                    <p class="text-sm text-slate-500">Dominance TVS forte, problèmes fréquents de crevaison observés.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-md shadow-slate-200/50 border border-slate-100 hover:-translate-y-1 transition-transform duration-300 reveal delay-200">
+                    <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-dark mb-1">Beau Marché</h3>
+                    <p class="text-brand-600 font-semibold mb-3">8 enquêtés</p>
+                    <p class="text-sm text-slate-500">Profil varié, recherche de qualité, mix de marques.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-md shadow-slate-200/50 border border-slate-100 hover:-translate-y-1 transition-transform duration-300 reveal delay-300">
+                    <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-dark mb-1">Bokasa</h3>
+                    <p class="text-brand-600 font-semibold mb-3">4 enquêtés</p>
+                    <p class="text-sm text-slate-500">Forte variation de la durée de vie des pneus (3 jours à 5 mois).</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-md shadow-slate-200/50 border border-slate-100 hover:-translate-y-1 transition-transform duration-300 reveal delay-400">
+                    <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-dark mb-1">Assanef</h3>
+                    <p class="text-brand-600 font-semibold mb-3">3 enquêtés</p>
+                    <p class="text-sm text-slate-500">Motards très expérimentés, notes globales de satisfaction élevées.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-md shadow-slate-200/50 border border-slate-100 hover:-translate-y-1 transition-transform duration-300 reveal delay-500">
+                    <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-dark mb-1">Ngaba</h3>
+                    <p class="text-brand-600 font-semibold mb-3">1 enquêté</p>
+                    <p class="text-sm text-slate-500">Utilisation extrême (500 km/jour), focus sur terrain difficile.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Insights (Charts) -->
+    <section id="insights" class="py-20 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl font-heading font-bold text-dark mb-4">Analyse Globale du Marché</h2>
+                    <p class="text-slate-600">Données agrégées et générées automatiquement à partir des réponses des 26 motards professionnels.</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex gap-2">
+                    <span class="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check text-brand-500 mr-1"></i> Data Driven</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Chart 1: Parts de marché -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 shadow-sm reveal">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-brand-500"></i> Répartition des Marques
+                    </h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="brandChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Problèmes -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 shadow-sm reveal">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Problèmes Fréquents
+                    </h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="problemsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Advanced Metric 1 -->
+                <div class="bg-brand-900 text-white rounded-2xl p-8 shadow-lg relative overflow-hidden reveal">
+                    <div class="absolute -right-6 -top-6 text-brand-700/30 text-9xl"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="relative z-10">
+                        <p class="text-brand-100 font-semibold mb-2 uppercase tracking-wide text-sm">Comportement d'Achat</p>
+                        <h3 class="text-3xl font-heading font-bold mb-4">85%</h3>
+                        <p class="text-brand-50 text-sm leading-relaxed">Des motards sont prêts à payer <strong class="text-white">jusqu'à 2 fois plus cher</strong> pour un pneu garantissant une double durabilité et fiabilité sur les routes kinoises.</p>
+                    </div>
+                </div>
+
+                <!-- Chart 3: Prix Moyen -->
+                <div class="lg:col-span-2 bg-slate-50 rounded-2xl p-6 border border-slate-100 shadow-sm reveal">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-tag text-brand-500"></i> Prix Moyen Pneu Arrière (FC) par Marque
+                    </h3>
+                    <div class="relative h-48 w-full">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Ranking -->
+    <section id="ranking" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl font-heading font-bold text-dark mb-4">Classement des Marques</h2>
+                <p class="text-slate-600">Basé sur la fréquence d'utilisation, la perception de qualité et la durabilité estimée par les utilisateurs.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 p-8 reveal">
+                <div id="rankingContainer" class="space-y-8">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Filtering -->
+    <section id="filtres" class="py-20 bg-dark text-white relative overflow-hidden">
+        <!-- Decor element -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-12 reveal">
+                <h2 class="text-3xl font-heading font-bold mb-4">Intelligence Métier : <span class="text-brand-400">Analyse Interactive</span></h2>
+                <p class="text-slate-300">Filtrez la base de données de l'enquête pour découvrir des corrélations spécifiques.</p>
+            </div>
+
+            <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700 p-6 md:p-8 reveal">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-semibold text-brand-300 mb-2">Filtrer par Zone</label>
+                        <select id="filterZone" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            <option value="all">Toutes les zones</option>
+                            <option value="Beau Marché">Beau Marché</option>
+                            <option value="Huilerie">Huilerie</option>
+                            <option value="Bokasa">Bokasa</option>
+                            <option value="Assanef">Assanef</option>
+                            <option value="Ngaba">Ngaba</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-brand-300 mb-2">Filtrer par Marque Dominante</label>
+                        <select id="filterBrand" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            <option value="all">Toutes les marques</option>
+                            <option value="TVS">TVS</option>
+                            <option value="Haojue">Haojue</option>
+                            <option value="Falcao">Falcao</option>
+                            <option value="Auto Manas">Auto Manas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Results Dashboard -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-700 pt-8" id="dynamicResults">
+                    <div class="bg-slate-900/80 rounded-xl p-5 border border-slate-700/50">
+                        <p class="text-slate-400 text-xs font-semibold uppercase mb-1">Moyenne Expérience</p>
+                        <h4 class="text-2xl font-bold text-white" id="dynExp">-- ans</h4>
+                    </div>
+                    <div class="bg-slate-900/80 rounded-xl p-5 border border-slate-700/50">
+                        <p class="text-slate-400 text-xs font-semibold uppercase mb-1">Prix Moyen Accepté</p>
+                        <h4 class="text-2xl font-bold text-white" id="dynPrice">-- FC</h4>
+                    </div>
+                    <div class="bg-slate-900/80 rounded-xl p-5 border border-slate-700/50">
+                        <p class="text-slate-400 text-xs font-semibold uppercase mb-1">Problème N°1</p>
+                        <h4 class="text-lg font-bold text-amber-400" id="dynProb">--</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie Image -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl font-heading font-bold text-dark mb-4">Immersion Terrain</h2>
+                <p class="text-slate-600">Aperçu du contexte opérationnel des motards à Kinshasa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+                <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md">
+                    <img src="moto_1.jpg" class="gallery-img w-full h-full object-cover" alt="Moto Kinshasa">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Photo terrain 1</span>
+                    </div>
+                </div>
+                <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md">
+                    <img src="moto_2.jpg" class="gallery-img w-full h-full object-cover" alt="Pneus Moto">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Photo terrain 2</span>
+                    </div>
+                </div>
+                 <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md">
+                    <img src="moto_4.jpg" class="gallery-img w-full h-full object-cover" alt="Pneus Moto">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Photo terrain 3</span>
+                    </div>
+                </div>
+                 <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md">
+                    <img src="moto_5.jpg" class="gallery-img w-full h-full object-cover" alt="Pneus Moto">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Photo terrain 4</span>
+                    </div>
+                </div>
+                 <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md">
+                    <img src="moto_6.jpg" class="gallery-img w-full h-full object-cover" alt="Pneus Moto">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Photo terrain 5</span>
+                    </div>
+                </div>
+                 <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md">
+                    <img src="moto_7.jpg" class="gallery-img w-full h-full object-cover" alt="Pneus Moto">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Photo terrain 6</span>
+                    </div>
+                </div>
+                 <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md">
+                    <img src="moto_8.jpg" class="gallery-img w-full h-full object-cover" alt="Pneus Moto">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Photo terrain 7</span>
+                    </div>
+                </div>
+                <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md lg:col-span-2">
+                    <img src="moto_3.jpg" class="gallery-img w-full h-full object-cover" alt="Activité Moto">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Photo terrain 8</span>
+                    </div>
+                </div>
+                 <div class="gallery-container relative rounded-xl overflow-hidden h-64 shadow-md lg:col-span-2">
+        <video id="campaignVideo" class="w-full h-full object-cover" muted playsinline loop preload="auto">
+            <source src="video.mp4" type="video/mp4">
+            Votre navigateur ne supporte pas la vidéo.
+        </video>
+                    <div class="absolute pointer-events-none inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end p-4">
+                        <span class="text-white font-semibold">Vidéo terrain</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Clés & Conclusion -->
+    <section class="py-20 bg-brand-50 border-t border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Storytelling -->
+                <div class="reveal">
+                    <h2 class="text-3xl font-heading font-bold text-dark mb-8">Data Storytelling</h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-dark mb-2">Hégémonie TVS</h4>
+                                <p class="text-slate-600">La marque TVS domine fortement le marché, portée par son intégration native avec les motos du même nom, très populaires à Kinshasa.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-dark mb-2">Pragmatisme de l'Acheteur</h4>
+                                <p class="text-slate-600">Le critère principal d'achat n'est pas le prix bas, mais la <strong>Qualité et Durabilité</strong>. Les motards, très expérimentés, fuient les fausses économies.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-dark mb-2">L'Ennemi N°1 : La Crevaison</h4>
+                                <p class="text-slate-600">Les routes dégradées et le bitume chaud génèrent des crevaisons constantes et le chauffage des chambres à air.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conclusion Stratégique -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl border border-slate-100 reveal delay-200">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm mb-2 block">Recommandation FullTech</span>
+                    <h3 class="text-2xl font-heading font-bold text-dark mb-6">Conclusion Stratégique</h3>
+                    
+                    <div class="prose prose-slate prose-emerald">
+                        <p class="mb-4">Il existe une opportunité claire sur le marché de Kinshasa pour un pneu <strong>"Premium Accessible"</strong>.</p>
+                        
+                        <ul class="space-y-3 mb-6 list-none p-0">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-brand-500 mt-1"></i>
+                                <span><strong>Positionnement :</strong> Pneus renforcés contre les crevaisons, résistants à l'échauffement sur le bitume africain.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-brand-500 mt-1"></i>
+                                <span><strong>Stratégie Prix :</strong> Le marché accepte de payer un prix premium (jusqu'à 75.000 FC) si la longévité est démontrée.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-brand-500 mt-1"></i>
+                                <span><strong>Distribution :</strong> Assurer la disponibilité des pièces pour rivaliser avec la suprématie des revendeurs de proximité.</span>
+                            </li>
+                        </ul>
+
+                        <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-brand-500 text-sm text-slate-600 italic">
+                            "Le wewa kinois ne cherche pas le pneu le moins cher, il cherche celui qui lui fera perdre le moins de jours de travail."
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <i class="fa-solid fa-chart-pie text-brand-500 text-2xl"></i>
+                <span class="font-heading font-bold text-xl text-white">FullTech<span class="text-brand-500">.</span> Congo</span>
+            </div>
+            <p class="text-sm">© 2026 Rapport d'Enquête Terrain. Document confidentiel et exclusif.</p>
+        </div>
+    </footer>
+
+    <!-- Logic Script -->
+     <script>
+        // ===== MENU HAMBURGER =====
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+hamburgerBtn.addEventListener("click", () => {
+    hamburgerBtn.classList.toggle("active");
+    mobileMenu.classList.toggle("active");
+});
+
+// fermer menu après clic
+document.querySelectorAll(".mobile-link").forEach(link => {
+    link.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        hamburgerBtn.classList.remove("active");
+    });
+});
+     </script>
+     <script>
+        // ===== VIDEO SMART CONTROL =====
+        const video = document.getElementById("campaignVideo");
+
+if (video) {
+    // force chargement
+    video.load();
+
+    const playVideo = () => {
+        video.play().then(() => {
+            console.log("Video playing");
+        }).catch(err => {
+            console.log("Autoplay bloqué:", err);
+        });
+    };
+
+    // autoplay quand visible
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                playVideo();
+            } else {
+                video.pause();
+            }
+        });
+    }, { threshold: 0.3 });
+
+    observer.observe(video);
+
+    // fallback: play au scroll
+    window.addEventListener("scroll", playVideo, { once: true });
+
+    // click toggle
+    video.addEventListener("click", () => {
+        if (video.paused) {
+            playVideo();
+        } else {
+            video.pause();
+        }
+    });
+}
+     </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+ /* Custom Loader */
+        #loader {
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+        .spinner {
+            border: 4px solid rgba(5, 150, 105, 0.1);
+            border-left-color: #059669;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #059669; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #047857; }
+
+        /* Gallery Hover */
+        .gallery-img { transition: transform 0.5s ease; }
+        .gallery-container:hover .gallery-img { transform: scale(1.1); }
+
+        /* Mobile Menu Animation */
+#mobileMenu.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Premium link hover */
+.mobile-link {
+    position: relative;
+    transition: color 0.3s;
+}
+.mobile-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: #10b981;
+    transition: width 0.3s;
+}
+.mobile-link:hover::after {
+    width: 100%;
+}

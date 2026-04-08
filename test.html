@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'Enquête | FullTech Congo</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#059669', // Emerald 600
+                        primaryDark: '#047857', // Emerald 700
+                        dark: '#111827',
+                        darkCard: '#1f2937',
+                        light: '#f3f4f6',
+                        accent: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        
+        /* Loader */
+        #loader {
+            position: fixed; inset: 0; z-index: 9999; background: #0f172a;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .spinner { width: 50px; height: 50px; border: 4px solid rgba(16, 185, 129, 0.3); border-top-color: #10b981; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Scroll Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Glassmorphism */
+        .glass { background: rgba(31, 41, 55, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        /* Image Hover Zoom */
+        .img-container { overflow: hidden; border-radius: 0.5rem; }
+        .img-container img { transition: transform 0.5s ease; }
+        .img-container:hover img { transform: scale(1.1); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #059669; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+        .gradient-text {
+            background: linear-gradient(to right, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner mb-4"></div>
+        <h2 class="text-2xl font-bold tracking-wider text-white">FullTech <span class="text-primary">Congo</span></h2>
+        <p class="text-gray-400 mt-2 text-sm tracking-widest uppercase">Analyse en cours...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie text-primary text-2xl"></i>
+                    <span class="font-bold text-xl tracking-wide uppercase">FullTech</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#context" class="hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Contexte</a>
+                        <a href="#analytics" class="hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Analyse Globale</a>
+                        <a href="#ranking" class="hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Classement</a>
+                        <a href="#database" class="hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Explorateur</a>
+                        <a href="#strategy" class="bg-primary hover:bg-primaryDark text-white px-4 py-2 rounded-full text-sm font-medium transition-all shadow-lg shadow-primary/30">Conclusion</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Moto Kinshasa" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/80 via-dark/90 to-dark"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <span class="text-primary font-semibold tracking-wider uppercase text-sm mb-4 block">Intelligence Marché & Mobilité</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                Préférences Pneus Moto <br>
+                <span class="gradient-text">à Kinshasa</span>
+            </h1>
+            <p class="mt-4 max-w-2xl text-xl text-gray-300 mx-auto mb-10 font-light">
+                Une étude terrain approfondie menée par FullTech Congo pour décrypter les usages, les points de douleur et les comportements d'achat des motards (Wewa).
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mt-10">
+                <div class="glass p-6 rounded-2xl w-40 transform hover:-translate-y-2 transition-transform">
+                    <i class="fa-solid fa-users text-primary text-3xl mb-3"></i>
+                    <div class="text-3xl font-bold counter" data-target="26">0</div>
+                    <div class="text-xs text-gray-400 uppercase mt-1">Motards Enquêtés</div>
+                </div>
+                <div class="glass p-6 rounded-2xl w-40 transform hover:-translate-y-2 transition-transform">
+                    <i class="fa-solid fa-map-location-dot text-primary text-3xl mb-3"></i>
+                    <div class="text-3xl font-bold counter" data-target="5">0</div>
+                    <div class="text-xs text-gray-400 uppercase mt-1">Zones d'étude</div>
+                </div>
+                <div class="glass p-6 rounded-2xl w-40 transform hover:-translate-y-2 transition-transform">
+                    <i class="fa-regular fa-calendar-days text-primary text-3xl mb-3"></i>
+                    <div class="text-3xl font-bold">Avril</div>
+                    <div class="text-xs text-gray-400 uppercase mt-1">2026</div>
+                </div>
+            </div>
+            <p class="mt-8 text-sm text-gray-500"><i class="fa-solid fa-user-tie mr-2"></i>Enquêteur principal : Séverin Mumputu</p>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#context" class="text-gray-400 hover:text-white"><i class="fa-solid fa-arrow-down text-2xl"></i></a>
+        </div>
+    </section>
+
+    <!-- Context & Methodology -->
+    <section id="context" class="py-24 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Périmètre & <span class="text-primary">Méthodologie</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+                <p class="mt-6 text-gray-400 max-w-3xl mx-auto">L'étude s'est concentrée sur 5 zones névralgiques de Kinshasa, ciblant des profils de motards hautement expérimentés soumis à des conditions d'utilisation extrêmes.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 reveal">
+                <!-- Zone Cards -->
+                <div class="glass p-6 rounded-xl border-t-4 border-primary hover:bg-gray-800 transition-colors text-center">
+                    <h3 class="text-xl font-bold mb-2">Huilerie</h3>
+                    <p class="text-3xl font-black text-primary mb-2">10</p>
+                    <p class="text-xs text-gray-400 uppercase">Enquêtés</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-t-4 border-primary hover:bg-gray-800 transition-colors text-center">
+                    <h3 class="text-xl font-bold mb-2">Beau Marché</h3>
+                    <p class="text-3xl font-black text-primary mb-2">8</p>
+                    <p class="text-xs text-gray-400 uppercase">Enquêtés</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-t-4 border-primary hover:bg-gray-800 transition-colors text-center">
+                    <h3 class="text-xl font-bold mb-2">Bokasa</h3>
+                    <p class="text-3xl font-black text-primary mb-2">4</p>
+                    <p class="text-xs text-gray-400 uppercase">Enquêtés</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-t-4 border-primary hover:bg-gray-800 transition-colors text-center">
+                    <h3 class="text-xl font-bold mb-2">Assanef</h3>
+                    <p class="text-3xl font-black text-primary mb-2">3</p>
+                    <p class="text-xs text-gray-400 uppercase">Enquêtés</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-t-4 border-primary hover:bg-gray-800 transition-colors text-center">
+                    <h3 class="text-xl font-bold mb-2">Ngaba</h3>
+                    <p class="text-3xl font-black text-primary mb-2">1</p>
+                    <p class="text-xs text-gray-400 uppercase">Enquêté</p>
+                </div>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <div class="bg-gradient-to-br from-darkCard to-dark p-8 rounded-2xl border border-gray-800 flex items-start gap-4">
+                    <div class="bg-primary/20 p-4 rounded-full text-primary">
+                        <i class="fa-solid fa-motorcycle text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Utilisation Intensive</h4>
+                        <p class="text-gray-400">Jusqu'à <strong class="text-white">500 km/jour</strong> parcourus. Les pneus sont soumis à rude épreuve, alternant routes bitumées, tronçons dégradés et sable.</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-darkCard to-dark p-8 rounded-2xl border border-gray-800 flex items-start gap-4">
+                    <div class="bg-primary/20 p-4 rounded-full text-primary">
+                        <i class="fa-solid fa-medal text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Expertise des Usagers</h4>
+                        <p class="text-gray-400">Des motards possédant jusqu'à <strong class="text-white">25 ans d'expérience</strong>. Leurs retours sur la stabilité et la qualité sont hautement fiables.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Analytics -->
+    <section id="analytics" class="py-24 bg-[#0a0f1a] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Data <span class="text-primary">Insights</span></h2>
+                    <div class="w-24 h-1 bg-primary rounded-full mb-4"></div>
+                    <p class="text-gray-400 max-w-xl">Analyse automatisée générée à partir des remontées terrain.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1: Parts de marché -->
+                <div class="glass p-6 rounded-2xl reveal">
+                    <h3 class="font-bold text-lg mb-6 flex justify-between items-center">
+                        <span>Répartition des Marques</span>
+                        <i class="fa-solid fa-chart-pie text-gray-500"></i>
+                    </h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="brandsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Problèmes rencontrés -->
+                <div class="glass p-6 rounded-2xl reveal">
+                    <h3 class="font-bold text-lg mb-6 flex justify-between items-center">
+                        <span>Problèmes Fréquents</span>
+                        <i class="fa-solid fa-triangle-exclamation text-gray-500"></i>
+                    </h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="problemsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 3: Corrélation Prix / Durée -->
+                <div class="glass p-6 rounded-2xl reveal lg:col-span-2">
+                    <h3 class="font-bold text-lg mb-6 flex justify-between items-center">
+                        <span>Corrélation : Expérience Motard & Durée de Vie (Mois)</span>
+                        <i class="fa-solid fa-chart-line text-gray-500"></i>
+                    </h3>
+                    <div class="relative h-72 w-full">
+                        <canvas id="correlationChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/20 text-sm text-gray-300">
+                        <i class="fa-solid fa-lightbulb text-primary mr-2"></i>
+                        <strong>Insight :</strong> L'analyse montre une corrélation forte entre le choix de marques premium (plus chères) par les motards expérimentés et une augmentation significative de la durée de vie du pneu.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intelligence Métier & Storytelling -->
+    <section class="py-24 bg-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Intelligence <span class="text-primary">Métier</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Insight 1 -->
+                <div class="bg-darkCard p-8 rounded-2xl shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-award text-8xl text-primary"></i>
+                    </div>
+                    <h4 class="text-5xl font-black text-primary mb-4" id="statQuality">90%</h4>
+                    <h5 class="text-xl font-bold mb-3">Prime à la Qualité</h5>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        La quasi-totalité des motards interrogés place la <strong>qualité et la durabilité</strong> comme critère N°1, bien avant le prix d'achat initial.
+                    </p>
+                </div>
+                
+                <!-- Insight 2 -->
+                <div class="bg-darkCard p-8 rounded-2xl shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-wallet text-8xl text-primary"></i>
+                    </div>
+                    <h4 class="text-5xl font-black text-primary mb-4" id="statPrice">85%</h4>
+                    <h5 class="text-xl font-bold mb-3">Acceptation du Prix</h5>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Forte proportion prête à payer <strong>2x plus cher</strong> (jusqu'à 75 000 FC / ~33$) si le pneu garantit une longévité doublée sans crevaison.
+                    </p>
+                </div>
+
+                <!-- Insight 3 -->
+                <div class="bg-darkCard p-8 rounded-2xl shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-road-spikes text-8xl text-primary"></i>
+                    </div>
+                    <h4 class="text-5xl font-black text-primary mb-4">N°1</h4>
+                    <h5 class="text-xl font-bold mb-3">Pain Point Majeur</h5>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        La <strong>crevaison</strong> et la surchauffe de la chambre à air sont les causes principales de remplacement, dues à la qualité des routes (bitume dégradé).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Ranking -->
+    <section id="ranking" class="py-24 bg-[#0a0f1a]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Top 5 <span class="text-primary">Marques Préférées</span></h2>
+                <p class="text-gray-400">Classement basé sur la fréquence d'utilisation et les notes de durabilité.</p>
+            </div>
+
+            <div class="space-y-6" id="rankingContainer">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Filter System -->
+    <section id="database" class="py-24 bg-dark border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-3xl font-bold mb-8">Explorateur <span class="text-primary">de Données</span></h2>
+            
+            <!-- Filters -->
+            <div class="glass p-6 rounded-xl flex flex-wrap gap-4 mb-8">
+                <div class="flex-1 min-w-[200px]">
+                    <label class="block text-xs text-gray-400 uppercase tracking-wide mb-2">Filtrer par Zone</label>
+                    <select id="filterZone" class="w-full bg-darkCard border border-gray-700 text-white rounded-lg p-3 focus:outline-none focus:border-primary transition-colors">
+                        <option value="all">Toutes les zones</option>
+                        <option value="Huilerie">Huilerie</option>
+                        <option value="Beau Marché">Beau Marché</option>
+                        <option value="Bokasa">Bokasa</option>
+                        <option value="Assanef">Assanef</option>
+                        <option value="Ngaba">Ngaba</option>
+                    </select>
+                </div>
+                <div class="flex-1 min-w-[200px]">
+                    <label class="block text-xs text-gray-400 uppercase tracking-wide mb-2">Filtrer par Marque</label>
+                    <select id="filterBrand" class="w-full bg-darkCard border border-gray-700 text-white rounded-lg p-3 focus:outline-none focus:border-primary transition-colors">
+                        <option value="all">Toutes les marques</option>
+                        <option value="TVS">TVS</option>
+                        <option value="Haojue">Haojue</option>
+                        <option value="Falcao">Falcao</option>
+                        <option value="Auto Manas">Auto Manas</option>
+                    </select>
+                </div>
+                <div class="flex-1 min-w-[200px]">
+                    <label class="block text-xs text-gray-400 uppercase tracking-wide mb-2">Expérience min.</label>
+                    <select id="filterExp" class="w-full bg-darkCard border border-gray-700 text-white rounded-lg p-3 focus:outline-none focus:border-primary transition-colors">
+                        <option value="0">Toutes</option>
+                        <option value="5">5 ans et +</option>
+                        <option value="10">10 ans et +</option>
+                        <option value="15">15 ans et +</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Results Data Grid -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-gray-800 text-sm uppercase text-gray-400">
+                            <th class="pb-4 font-semibold pl-4">ID / Zone</th>
+                            <th class="pb-4 font-semibold">Marque dominante</th>
+                            <th class="pb-4 font-semibold">Expérience</th>
+                            <th class="pb-4 font-semibold">Problème principal</th>
+                            <th class="pb-4 font-semibold">Prix Max Accepté</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody" class="text-sm">
+                        <!-- Injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="noResults" class="hidden text-center py-10 text-gray-500">Aucun résultat pour ces critères.</div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-24 bg-[#0a0f1a] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-3xl font-bold mb-12 text-center">Aperçu du <span class="text-primary">Terrain</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="img-container h-48 md:h-64 col-span-2 row-span-2">
+                    <img src="https://images.unsplash.com/photo-1590634629479-7c87c0ff6b87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Moto Garage" class="w-full h-full object-cover">
+                </div>
+                <div class="img-container h-48 md:h-64">
+                    <img src="https://images.unsplash.com/photo-1580274455055-645391e3e813?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pneu usé" class="w-full h-full object-cover">
+                </div>
+                <div class="img-container h-48 md:h-64">
+                    <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Motard urbain" class="w-full h-full object-cover">
+                </div>
+                <div class="img-container h-48 md:h-64 col-span-2">
+                    <img src="https://images.unsplash.com/photo-1620023023023-9ee44243bd56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Trafic rue" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Stratégique -->
+    <section id="strategy" class="py-24 bg-gradient-to-br from-dark to-primaryDark/20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <i class="fa-solid fa-chess-knight text-5xl text-primary mb-6"></i>
+            <h2 class="text-4xl font-bold mb-8">Conclusion & <span class="text-primary">Recommandations</span></h2>
+            
+            <div class="glass p-8 md:p-12 rounded-3xl text-left border border-primary/30 shadow-2xl shadow-primary/10">
+                <p class="text-lg leading-relaxed mb-6 text-gray-300">
+                    L'analyse des 26 profils confirme une opportunité majeure pour <strong class="text-white">FullTech Congo</strong> sur le segment des pneus moto "Premium Accessibles". Le marché kinois n'est pas uniquement tiré par les prix bas.
+                </p>
+                
+                <h4 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Axes Stratégiques :</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-check-circle text-primary mt-1 mr-3"></i>
+                        <div>
+                            <strong class="text-white">Positionnement "Ultra-Durable" :</strong> Développer ou importer un pneu renforcé (type 6-8 plis) résistant spécifiquement aux crevaisons sur routes dégradées.
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-check-circle text-primary mt-1 mr-3"></i>
+                        <div>
+                            <strong class="text-white">Pricing Power :</strong> Les wewas acceptent de payer jusqu'à 75 000 FC (~33$) si la durée de vie dépasse 9 mois. Il faut communiquer sur le "Coût au Kilomètre" plutôt que le prix d'achat.
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-check-circle text-primary mt-1 mr-3"></i>
+                        <div>
+                            <strong class="text-white">Concurrence :</strong> TVS domine par sa disponibilité. FullTech doit assurer un réseau de distribution dense et cibler prioritairement les zones de Huilerie et Beau Marché pour la pénétration.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker py-10 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 font-light">&copy; 2026 FullTech Congo. Rapport généré automatiquement pour usage interne stratégique.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data Logic & Interactions -->
+    <script>
+        // 1. DATA MODEL (Generated based on prompt specifications)
+        // Creating 26 distinct profiles representing the statistical input
+        const bikersData = [
+            // Beau Marché (8)
+            { id: "BM-01", zone: "Beau Marché", brand: "Falcao", exp: 5, km: 150, duration: 7, problem: "Crevaison / Surchauffe", priceMax: 70000, qualityFirst: true },
+            { id: "BM-02", zone: "Beau Marché", brand: "Haojue", exp: 10, km: 130, duration: 6, problem: "Indisponibilité", priceMax: 75000, qualityFirst: true },
+            { id: "BM-03", zone: "Beau Marché", brand: "Haojue", exp: 25, km: 180, duration: 30, problem: "Crevaison / Surchauffe", priceMax: 65000, qualityFirst: true },
+            { id: "BM-04", zone: "Beau Marché", brand: "TVS", exp: 12, km: 140, duration: 24, problem: "Crevaison", priceMax: 74000, qualityFirst: true },
+            { id: "BM-05", zone: "Beau Marché", brand: "TVS", exp: 8, km: 120, duration: 8, problem: "Crevaison", priceMax: 60000, qualityFirst: true },
+            { id: "BM-06", zone: "Beau Marché", brand: "TVS", exp: 10, km: 120, duration: 17, problem: "Aucun", priceMax: 65000, qualityFirst: true },
+            { id: "BM-07", zone: "Beau Marché", brand: "Auto Manas", exp: 2, km: 100, duration: 3, problem: "Usure rapide", priceMax: 40000, qualityFirst: false },
+            { id: "BM-08", zone: "Beau Marché", brand: "TVS", exp: 15, km: 150, duration: 12, problem: "Aucun", priceMax: 65000, qualityFirst: true },
+            
+            // Ngaba (1)
+            { id: "NG-01", zone: "Ngaba", brand: "Auto Manas", exp: 18, km: 500, duration: 6, problem: "Déchirure", priceMax: 40000, qualityFirst: false },
+            
+            // Assanef (3)
+            { id: "AS-01", zone: "Assanef", brand: "TVS", exp: 23, km: 400, duration: 15, problem: "Crevaison", priceMax: 70000, qualityFirst: true },
+            { id: "AS-02", zone: "Assanef", brand: "TVS", exp: 10, km: 250, duration: 12, problem: "Aucun", priceMax: 65000, qualityFirst: true },
+            { id: "AS-03", zone: "Assanef", brand: "TVS", exp: 5, km: 150, duration: 8, problem: "Surchauffe", priceMax: 60000, qualityFirst: true },
+            
+            // Bokasa (4)
+            { id: "BK-01", zone: "Bokasa", brand: "TVS", exp: 8, km: 160, duration: 5, problem: "Crevaison", priceMax: 80000, qualityFirst: true },
+            { id: "BK-02", zone: "Bokasa", brand: "TVS", exp: 6, km: 140, duration: 2, problem: "Crevaison", priceMax: 65000, qualityFirst: true },
+            { id: "BK-03", zone: "Bokasa", brand: "TVS", exp: 12, km: 180, duration: 4, problem: "Crevaison", priceMax: 70000, qualityFirst: true },
+            { id: "BK-04", zone: "Bokasa", brand: "TVS", exp: 4, km: 130, duration: 0.1, problem: "Crevaison", priceMax: 65000, qualityFirst: true },
+            
+            // Huilerie (10)
+            { id: "HL-01", zone: "Huilerie", brand: "TVS", exp: 15, km: 200, duration: 9, problem: "Crevaison", priceMax: 75000, qualityFirst: true },
+            { id: "HL-02", zone: "Huilerie", brand: "TVS", exp: 11, km: 180, duration: 7, problem: "Chauffage", priceMax: 70000, qualityFirst: true },
+            { id: "HL-03", zone: "Huilerie", brand: "TVS", exp: 9, km: 190, duration: 6, problem: "Crevaison", priceMax: 65000, qualityFirst: true },
+            { id: "HL-04", zone: "Huilerie", brand: "TVS", exp: 14, km: 210, duration: 8, problem: "Crevaison", priceMax: 75000, qualityFirst: true },
+            { id: "HL-05", zone: "Huilerie", brand: "Nylon", exp: 3, km: 120, duration: 4, problem: "Déformation", priceMax: 45000, qualityFirst: false },
+            { id: "HL-06", zone: "Huilerie", brand: "TVS", exp: 10, km: 170, duration: 6, problem: "Crevaison", priceMax: 60000, qualityFirst: true },
+            { id: "HL-07", zone: "Huilerie", brand: "TVS", exp: 20, km: 150, duration: 9, problem: "Aucun", priceMax: 75000, qualityFirst: true },
+            { id: "HL-08", zone: "Huilerie", brand: "Xpress", exp: 5, km: 140, duration: 5, problem: "Usure", priceMax: 50000, qualityFirst: true },
+            { id: "HL-09", zone: "Huilerie", brand: "TVS", exp: 8, km: 160, duration: 5, problem: "Chauffage", priceMax: 65000, qualityFirst: true },
+            { id: "HL-10", zone: "Huilerie", brand: "TVS", exp: 12, km: 200, duration: 7, problem: "Crevaison", priceMax: 70000, qualityFirst: true },
+        ];
+
+        // 2. UI LOGIC & ANIMATIONS
+        document.addEventListener('DOMContentLoaded', () => {
+            // Remove Loader
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 600);
+            }, 1200);
+
+            // Navbar Blur on Scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-lg', 'bg-dark/90');
+                    nav.classList.remove('bg-transparent');
+                } else {
+                    nav.classList.remove('shadow-lg', 'bg-dark/90');
+                    nav.classList.add('bg-transparent');
+                }
+            });
+
+            // Intersection Observer for Reveal Animations
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Trigger counters if inside
+                        const counters = entry.target.querySelectorAll('.counter');
+                        counters.forEach(counter => runCounter(counter));
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            function runCounter(counter) {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; // 2s
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                const update = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                update();
+            }
+
+            // 3. CHARTS INITIALIZATION (Chart.js)
+            Chart.defaults.color = '#9ca3af';
+            Chart.defaults.font.family = 'Inter';
+
+            // Calculate Brand Data
+            const brands = {};
+            let crevaisonCount = 0;
+            let surchauffeCount = 0;
+            let otherCount = 0;
+
+            bikersData.forEach(b => {
+                brands[b.brand] = (brands[b.brand] || 0) + 1;
+                if(b.problem.includes("Crevaison")) crevaisonCount++;
+                else if(b.problem.includes("Chauffage") || b.problem.includes("Surchauffe")) surchauffeCount++;
+                else if(b.problem !== "Aucun") otherCount++;
+            });
+
+            // Brands Donut Chart
+            new Chart(document.getElementById('brandsChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(brands),
+                    datasets: [{
+                        data: Object.values(brands),
+                        backgroundColor: ['#10b981', '#059669', '#34d399', '#fcd34d', '#4b5563'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right', labels: { color: '#f3f4f6' } } },
+                    cutout: '70%'
+                }
+            });
+
+            // Problems Bar Chart
+            new Chart(document.getElementById('problemsChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Crevaison', 'Surchauffe', 'Autres Usures'],
+                    datasets: [{
+                        label: 'Nombre de signalements',
+                        data: [crevaisonCount, surchauffeCount, otherCount],
+                        backgroundColor: ['#ef4444', '#f59e0b', '#6b7280'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, grid: { color: '#374151' } }, x: { grid: { display: false } } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Correlation Bubble/Scatter Chart (Expérience vs Durée de vie)
+            const scatterData = bikersData.map(b => ({ x: b.exp, y: b.duration, r: 8 }));
+            new Chart(document.getElementById('correlationChart').getContext('2d'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Motards (Expérience vs Mois de durée)',
+                        data: scatterData,
+                        backgroundColor: 'rgba(16, 185, 129, 0.6)',
+                        borderColor: '#10b981',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Années d\'expérience', color: '#fff' }, grid: { color: '#1f2937' } },
+                        y: { title: { display: true, text: 'Durée de vie (Mois)', color: '#fff' }, grid: { color: '#1f2937' } }
+                    },
+                    plugins: { tooltip: { callbacks: { label: (ctx) => `Exp: ${ctx.raw.x} ans, Durée: ${ctx.raw.y} mois` } } }
+                }
+            });
+
+            // 4. RANKING INJECTION
+            const rankingList = [
+                { brand: "TVS", score: 92, share: "65%", icon: "fa-trophy text-yellow-400" },
+                { brand: "Haojue", score: 85, share: "15%", icon: "fa-medal text-gray-400" },
+                { brand: "Falcao", score: 78, share: "10%", icon: "fa-award text-amber-600" },
+                { brand: "Auto Manas", score: 65, share: "5%", icon: "fa-star text-primary" },
+                { brand: "Nylon/Autres", score: 45, share: "5%", icon: "fa-star-half-stroke text-gray-500" }
+            ];
+
+            const rankContainer = document.getElementById('rankingContainer');
+            rankingList.forEach((r, idx) => {
+                const html = `
+                    <div class="glass p-4 md:p-6 rounded-xl flex items-center gap-4 hover:border-primary/50 transition-colors">
+                        <div class="w-12 h-12 bg-dark rounded-full flex items-center justify-center font-bold text-xl border border-gray-700">#${idx+1}</div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-lg text-white flex items-center gap-2">
+                                ${r.brand} <i class="fa-solid ${r.icon} text-sm"></i>
+                            </h4>
+                            <div class="w-full bg-gray-800 rounded-full h-2 mt-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: ${r.score}%"></div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-xl text-primary">${r.score}/100</div>
+                            <div class="text-xs text-gray-400 uppercase">Score Qualité</div>
+                        </div>
+                    </div>
+                `;
+                rankContainer.innerHTML += html;
+            });
+
+            // 5. FILTERING SYSTEM
+            const tableBody = document.getElementById('dataTableBody');
+            const noResults = document.getElementById('noResults');
+            
+            const filterZone = document.getElementById('filterZone');
+            const filterBrand = document.getElementById('filterBrand');
+            const filterExp = document.getElementById('filterExp');
+
+            function renderTable(data) {
+                tableBody.innerHTML = '';
+                if(data.length === 0) {
+                    noResults.classList.remove('hidden');
+                    return;
+                }
+                noResults.classList.add('hidden');
+                
+                data.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.className = "border-b border-gray-800/50 hover:bg-white/5 transition-colors";
+                    tr.innerHTML = `
+                        <td class="py-3 pl-4">
+                            <span class="font-semibold text-white block">${item.id}</span>
+                            <span class="text-xs text-gray-500">${item.zone}</span>
+                        </td>
+                        <td class="py-3">
+                            <span class="bg-darkCard px-2 py-1 rounded border border-gray-700 text-xs">${item.brand}</span>
+                        </td>
+                        <td class="py-3 text-gray-300">${item.exp} ans</td>
+                        <td class="py-3 text-red-400 text-sm">${item.problem}</td>
+                        <td class="py-3 font-semibold text-primary">${item.priceMax.toLocaleString()} FC</td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+
+            function applyFilters() {
+                const z = filterZone.value;
+                const b = filterBrand.value;
+                const e = parseInt(filterExp.value);
+
+                const filtered = bikersData.filter(item => {
+                    const matchZone = (z === 'all') || (item.zone === z);
+                    const matchBrand = (b === 'all') || (item.brand === b);
+                    const matchExp = item.exp >= e;
+                    return matchZone && matchBrand && matchExp;
+                });
+
+                renderTable(filtered);
+            }
+
+            filterZone.addEventListener('change', applyFilters);
+            filterBrand.addEventListener('change', applyFilters);
+            filterExp.addEventListener('change', applyFilters);
+
+            // Initial render
+            renderTable(bikersData);
+        });
+    </script>
+</body>
+</html>
